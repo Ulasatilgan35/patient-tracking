@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="header">
+    <h1>Diagnoses</h1>
+    <div class="actions">
+      <button class="btn btn-secondary" (click)="backToPatients()">
+        <i class="fas fa-angle-left"></i> Back
+      </button>
+      <button class="btn btn-primary" (click)="openDiagnosisModal()">
+        <i class="fas fa-plus"></i> New
+      </button>
+      <button class="btn btn-info" (click)="askToAscleon()">
+        <i class="fas fa-heartbeat"></i> Ask to Ascleon
+      </button>
+    </div>
+  </div>
+
+  <div class="patient-grid">
+    <div class="grid-header">
+      {{patientHeaderInfo}}
+    </div>
+
+    <div class="grid-body">
+      <div class="patient-row" *ngFor="let diag of diagnoses">
+        <div class="col-date"> <strong>Diagnosis Date: </strong> {{ diag.diagnosisDate | date: 'dd.MM.yyyy' }}</div>
+        <div class="col-complaint"> <strong>Complaint of Patient: </strong> {{ diag.complaintOfPatient }}</div>
+        <div class="col-diagnosis"> <strong>Diagnosis of Doctor: </strong> {{ diag.diagnosisOfDoctor }}</div>
+        <div class="col-remarks"> <strong>Doctor Remarks: </strong> {{ diag.doctorRemarks }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-3" *ngIf="showAscleonResult">
+    <div class="card-body">
+      <h5 class="card-title"><strong>Ascleon Diagnosis Result</strong></h5>
+      <p><strong>Diagnosis:</strong> {{ ascleonResult?.diagnosis }}</p>
+      <p><strong>Confidence:</strong> {{ ascleonResult?.confidence | percent:'1.0-2' }}</p>
+      <p><strong>Risk Level:</strong> {{ ascleonResult?.riskLevel }}</p>
+      <p><strong>Ascleon Remarks:</strong> {{ ascleonResult?.ascleonRemarks }}</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="diagnoses.length === 0">
+    <p>No diagnoses record.</p>
+  </div>
+
+  <div class="pagination">
+    <button [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <span>Page {{ currentPage }} / {{ totalPages }}</span>
+    <button [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+</div>
+
+<app-diagnosis-modal [isVisible]="isModalVisible" (onDiagnosisSaved)="onDiagnosisSaved($event)"
+  (closeModal)="closeModal()">
+</app-diagnosis-modal>

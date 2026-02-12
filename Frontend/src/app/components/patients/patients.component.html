@@ -1,0 +1,62 @@
+<div class="container">
+    <div class="header">
+        <h1>Patients</h1>
+        <div class="actions">
+            <button class="btn btn-primary" (click)="openPatientModal()">
+                <i class="fas fa-plus"></i> New
+            </button>
+            <button class="btn btn-logout" (click)="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="patient-grid">
+        <div class="grid-header">
+            <div class="col-name">Name</div>
+            <div class="col-surname">Surname</div>
+            <div class="col-birthdate">Birth Date</div>
+            <div class="col-actions"></div>
+        </div>
+
+        <div class="grid-body">
+            <div class="patient-row" *ngFor="let patient of patients">
+                <div class="col-name">{{ patient.name }}</div>
+                <div class="col-surname">{{ patient.surname }}</div>
+                <div class="col-birthdate">{{ patient.birthdate | date: 'dd.MM.yyyy' }}</div>
+                <div class="col-actions">
+                    <button class="action-btn btn-detail" (click)="viewDiagnoses(patient.id)" title="Diagnoses">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="action-btn btn-edit" (click)="editPatient(patient)" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn btn-delete" (click)="deletePatient(patient.id)" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="patients.length === 0">
+        <p>No pateints record.</p>
+    </div>
+
+    <div class="pagination">
+        <button [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span>Page {{ currentPage }} / {{ totalPages }}</span>
+        <button [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<app-patient-modal 
+    [isVisible]="isModalVisible" 
+    [editedPatient]="selectedPatient" 
+    (onPatientSaved)="onPatientSaved($event)"
+    (closeModal)="closeModal()">    
+</app-patient-modal>

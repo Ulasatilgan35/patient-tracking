@@ -1,0 +1,112 @@
+<div class="layout">
+  <div class="container">
+    <div class="forms-container">
+      <div class="signin-signup">
+
+        <!-- Login Form -->
+        <form
+          class="sign-in-form"
+          [hidden]="isSignUpMode"
+          [formGroup]="loginForm"
+          (ngSubmit)="onLogin()"
+        >
+          <h2 class="title">Login</h2>
+          <div class="logo">
+            <span>PatientTracking</span>
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              placeholder="Username"
+              formControlName="Username"
+              autocomplete="username"
+            />
+          </div>
+          <div class="error" *ngIf="l.Username.touched && l.Username.invalid">
+            Username is required.
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              placeholder="Password"
+              formControlName="Password"
+              autocomplete="current-password"
+            />
+          </div>
+          <div class="error" *ngIf="l.Password.touched && l.Password.invalid">
+            Password is required.
+          </div>
+
+          <button type="submit" class="btn solid">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form
+          class="sign-up-form"
+          [hidden]="!isSignUpMode"
+          [formGroup]="signupForm"
+          (ngSubmit)="onSignup()"
+        >
+          <h2 class="title">Sign Up</h2>
+          <div class="logo">
+            <span>PatientTracking</span>
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              placeholder="Username"
+              formControlName="Username"
+              autocomplete="username"
+            />
+          </div>
+          <div class="error" *ngIf="s.Username.touched && s.Username.invalid">
+            Username is required.
+          </div>
+
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              placeholder="Password"
+              formControlName="Password"
+              autocomplete="new-password"
+            />
+          </div>
+          <div class="error" *ngIf="s.Password.touched && s.Password.errors?.['required']">
+            Password is required.
+          </div>
+          <div class="error" *ngIf="s.Password.touched && s.Password.errors?.['minlength']">
+            Password must be at least 6 characters.
+          </div>
+
+          <button type="submit" class="btn solid">Sign Up</button>
+        </form>
+
+      </div>
+    </div>
+
+    <div class="panels-container">
+      <div class="panel left-panel">
+        <div class="content">
+          <p>Start benefiting from our AI-powered solutions with Ascleon</p>
+
+          
+          <button
+            type="button"
+            class="btn transparent"
+            [innerText]="isSignUpMode ? 'Login' : 'Sign Up'"
+            (click)="toggleSignUpMode()"
+          >
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
